@@ -1,0 +1,9 @@
+legacy-flask/
+venv/
+__pycache__/
+supabase/
+*.zip
+*.db
+*.py
+requirements.txt
+.env

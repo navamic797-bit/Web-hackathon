@@ -2,7 +2,7 @@
 
 Follow these exact beginner steps to run **Pulse** with **Supabase** (Auth, Postgres, Storage, RLS) and host the static frontend on **Vercel** — no Python/Flask server required.
 
-*(Because Pulse uses hash routing like `#/feed` and `#/chat`, Vercel needs no rewrite rules and no `vercel.json`.)*
+*(Because Pulse uses hash routing like `#/feed` and `#/chat`, Vercel needs no rewrite rules. `vercel.json` and `.vercelignore` are included so Vercel serves the static frontend cleanly and ignores `legacy-flask/`.)*
 
 ---
 
@@ -130,3 +130,7 @@ Test each item on your live `https://<your-app>.vercel.app` link:
 5. **Warning banner: `Supabase is not configured yet` on page load**
    - **Cause:** `config.js` still has `"https://YOUR_PROJECT_ID.supabase.co"` or `"YOUR_SUPABASE_ANON_KEY"`.
    - **Fix:** Paste your real URL and anon key into `config.js`, save, commit/push to GitHub (Vercel auto-redeploys), and hard-refresh the browser (`Ctrl + Shift + R`).
+
+6. **Vercel Runtime Error: `could not import app.py: Traceback (most recent call last)`**
+   - **Cause:** Vercel's project dashboard still had **Framework Preset: Flask / Python** saved from an earlier attempt, or detected Python files in `legacy-flask/`.
+   - **Fix:** Ensure `vercel.json` (`"framework": null`) and `.vercelignore` (ignoring `legacy-flask/`) are pushed to GitHub, and in Vercel go to **Settings -> Build & Deployment** and confirm **Framework Preset** is set to **Other** (not Flask), then **Redeploy**.
