@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Log In — Pulse{% endblock %}
+
+{% block content %}
+<div class="auth-layout">
+  <section class="card auth-card">
+    <div class="auth-header">
+      <h1>Welcome back to Pulse</h1>
+      <p class="muted">Connect with friends, share updates, and chat in real time.</p>
+    </div>
+
+    <form method="post" action="{{ url_for('login') }}" class="stack-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="field">
+        <label for="login-username">Username</label>
+        <input
+          id="login-username"
+          type="text"
+          name="username"
+          class="input"
+          value="{{ username or '' }}"
+          placeholder="Enter your username"
+          required
+          autofocus
+        >
+      </div>
+
+      <div class="field">
+        <label for="login-password">Password</label>
+        <input
+          id="login-password"
+          type="password"
+          name="password"
+          class="input"
+          placeholder="Enter your password"
+          required
+        >
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Log In</button>
+    </form>
+
+    <p class="auth-footer">
+      New here? <a href="{{ url_for('signup') }}">Create an account</a>
+    </p>
+  </section>
+
+  <aside class="card demo-box">
+    <h2>Quick Demo Accounts</h2>
+    <p class="muted">Click any user below to pre-fill credentials (password: <code>demo123</code>):</p>
+    <div class="demo-chips">
+      <button type="button" class="demo-chip js-demo-login" data-username="alex">@alex</button>
+      <button type="button" class="demo-chip js-demo-login" data-username="maya">@maya</button>
+      <button type="button" class="demo-chip js-demo-login" data-username="liam">@liam</button>
+      <button type="button" class="demo-chip js-demo-login" data-username="zara">@zara</button>
+    </div>
+  </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,67 @@
+<article class="card post-card" data-post-id="{{ post.id }}">
+  <div class="post-header">
+    <a href="{{ url_for('profile', username=post.username) }}" class="post-author">
+      <span class="avatar avatar-sm">{{ post.username[0]|upper }}</span>
+      <span class="post-author-meta">
+        <span class="author-name">@{{ post.username }}</span>
+        <span class="post-time">{{ post.created_at|short_time }}</span>
+      </span>
+    </a>
+  </div>
+
+  {% if post.content %}
+  <p class="post-content">{{ post.content }}</p>
+  {% endif %}
+
+  {% if post.image_path %}
+  <div class="post-media">
+    <img
+      src="{{ url_for('static', filename=post.image_path) }}"
+      alt="Post image by @{{ post.username }}"
+      class="post-image"
+      loading="lazy"
+    >
+  </div>
+  {% endif %}
+
+  <div class="post-actions">
+    <button
+      type="button"
+      class="action-btn js-like-btn {% if post.liked_by_me %}is-liked{% endif %}"
+      data-post-id="{{ post.id }}"
+      aria-pressed="{{ 'true' if post.liked_by_me else 'false' }}"
+    >
+      <span class="like-heart">&#9829;</span>
+      <span class="like-label">{{ 'Liked' if post.liked_by_me else 'Like' }}</span>
+      <span class="count-badge js-like-count">{{ post.like_count }}</span>
+    </button>
+
+    <span class="action-stat">
+      Comments <span class="count-badge js-comment-count">{{ post.comment_count }}</span>
+    </span>
+  </div>
+
+  <div class="comments-section">
+    <ul class="comment-list js-comment-list">
+      {% for comment in post.comments %}
+      <li class="comment-item">
+        <a href="{{ url_for('profile', username=comment.username) }}" class="comment-author">@{{ comment.username }}</a>
+        <span class="comment-text">{{ comment.content }}</span>
+        <span class="comment-time">{{ comment.created_at|short_time }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+
+    <form class="comment-form js-comment-form" data-post-id="{{ post.id }}">
+      <input
+        type="text"
+        name="content"
+        class="input input-sm"
+        placeholder="Write a comment..."
+        maxlength="300"
+        required
+      >
+      <button type="submit" class="btn btn-secondary btn-sm">Reply</button>
+    </form>
+  </div>
+</article>

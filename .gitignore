@@ -1,0 +1,8 @@
+venv/
+__pycache__/
+*.py[cod]
+*.db
+.env
+.pytest_cache/
+legacy-flask/static/uploads/*
+!legacy-flask/static/uploads/.gitkeep

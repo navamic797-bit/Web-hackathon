@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}@{{ profile_user.username }} — Pulse{% endblock %}
+
+{% block content %}
+<section class="card profile-hero">
+  <div class="profile-hero-top">
+    <div class="profile-identity">
+      <div class="avatar avatar-xl">{{ profile_user.username[0]|upper }}</div>
+      <div>
+        <h1 class="profile-title">@{{ profile_user.username }}</h1>
+        <p id="profile-bio-text" class="profile-bio">{{ profile_user.bio or 'No bio yet.' }}</p>
+        <p class="profile-joined">Joined {{ profile_user.created_at|joined_date }}</p>
+      </div>
+    </div>
+
+    <div class="profile-actions">
+      {% if is_own_profile %}
+        <button type="button" id="toggle-bio-edit" class="btn btn-secondary btn-sm">Edit Bio</button>
+      {% else %}
+        <button
+          type="button"
+          class="btn btn-sm js-follow-btn {{ 'btn-outline' if is_following else 'btn-primary' }}"
+          data-user-id="{{ profile_user.id }}"
+          data-following="{{ 'true' if is_following else 'false' }}"
+        >
+          {{ 'Following' if is_following else 'Follow' }}
+        </button>
+        <a href="{{ url_for('chat', user=profile_user.id) }}" class="btn btn-secondary btn-sm">Message</a>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if is_own_profile %}
+  <form id="edit-bio-form" class="bio-edit-form" hidden>
+    <label for="bio-input" class="sr-only">Bio</label>
+    <input
+      id="bio-input"
+      type="text"
+      name="bio"
+      class="input"
+      value="{{ profile_user.bio }}"
+      placeholder="Write something about yourself..."
+      maxlength="220"
+    >
+    <button type="submit" class="btn btn-primary btn-sm">Save Bio</button>
+    <button type="button" id="cancel-bio-edit" class="btn btn-ghost btn-sm">Cancel</button>
+    <span id="bio-status" class="bio-status" hidden></span>
+  </form>
+  {% endif %}
+
+  <div class="profile-stats">
+    <div class="stat-pill">
+      <strong>{{ posts|length }}</strong>
+      <span>Posts</span>
+    </div>
+    <div class="stat-pill">
+      <strong data-follower-count-for="{{ profile_user.id }}">{{ follower_count }}</strong>
+      <span>Followers</span>
+    </div>
+    <div class="stat-pill">
+      <strong>{{ following_count }}</strong>
+      <span>Following</span>
+    </div>
+  </div>
+</section>
+
+<section class="profile-posts">
+  <h2 class="section-heading">Posts by @{{ profile_user.username }}</h2>
+  <div class="post-list">
+    {% if posts %}
+      {% for post in posts %}
+        {% include "_post_card.html" %}
+      {% endfor %}
+    {% else %}
+      <div class="card empty-state">
+        <h3>No posts yet</h3>
+        <p class="muted">@{{ profile_user.username }} has not shared any updates yet.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

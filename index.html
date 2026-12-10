@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pulse — Social Network</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a class="brand" href="#/feed">
+        <span class="brand-mark">P</span>
+        <span>Pulse</span>
+      </a>
+
+      <nav id="main-nav" class="nav-links" aria-label="Main navigation" hidden>
+        <a href="#/feed" class="nav-link" data-nav="feed">Feed</a>
+        <a href="#/people" class="nav-link" data-nav="people">Find People</a>
+        <a href="#/chat" class="nav-link" data-nav="chat">Chat</a>
+        <a href="#/profile" id="nav-my-profile" class="nav-link" data-nav="profile">My Profile</a>
+      </nav>
+
+      <div id="nav-auth-user" class="nav-user" hidden>
+        <a href="#/profile" id="nav-user-pill" class="user-pill">@user</a>
+        <button type="button" id="logout-btn" class="btn btn-ghost btn-sm">Log Out</button>
+      </div>
+
+      <div id="nav-guest" class="nav-user">
+        <a href="#/login" class="nav-link" data-nav="login">Log In</a>
+        <a href="#/signup" class="btn btn-primary btn-sm">Sign Up</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <div id="config-warning" class="flash flash-error" hidden>
+      Supabase is not configured yet. Open <code>config.js</code> and paste your
+      <code>SUPABASE_URL</code> and <code>SUPABASE_ANON_KEY</code> (see <code>DEPLOY_SUPABASE.md</code>).
+    </div>
+
+    <div id="flash-stack" class="flash-stack"></div>
+
+    <div id="app-view">
+      <div class="card empty-state">
+        <h2>Loading Pulse...</h2>
+        <p class="muted">Connecting to Supabase.</p>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js"></script>
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

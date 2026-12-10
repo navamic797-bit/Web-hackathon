@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Something Went Wrong — Pulse{% endblock %}
+
+{% block content %}
+<section class="card error-card">
+  <span class="error-code">500</span>
+  <h1>Something went wrong</h1>
+  <p class="muted">An unexpected server error occurred. Please try again in a moment.</p>
+  <a href="{{ url_for('index') }}" class="btn btn-primary">Back to Home</a>
+</section>
+{% endblock %}

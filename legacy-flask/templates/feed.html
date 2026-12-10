@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Home Feed — Pulse{% endblock %}
+
+{% block content %}
+<div class="feed-layout">
+  <aside class="sidebar">
+    <div class="card profile-summary">
+      <div class="avatar avatar-lg">{{ g.user['username'][0]|upper }}</div>
+      <h2 class="summary-name">@{{ g.user['username'] }}</h2>
+      <p class="summary-bio">{{ g.user['bio'] or 'No bio yet.' }}</p>
+      <div class="stats-row">
+        <div class="stat-box">
+          <span class="stat-value">{{ follower_count }}</span>
+          <span class="stat-label">Followers</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-value">{{ following_count }}</span>
+          <span class="stat-label">Following</span>
+        </div>
+      </div>
+      <div class="summary-actions">
+        <a href="{{ url_for('profile', username=g.user['username']) }}" class="btn btn-secondary btn-sm btn-block">View Profile</a>
+        <a href="{{ url_for('people') }}" class="btn btn-outline btn-sm btn-block">Find People</a>
+      </div>
+    </div>
+  </aside>
+
+  <section class="feed-main">
+    <div class="card composer-card">
+      <h1 class="section-title">Share an update</h1>
+      <form id="create-post-form" class="composer-form" enctype="multipart/form-data">
+        <textarea
+          id="post-content"
+          name="content"
+          class="textarea"
+          rows="3"
+          maxlength="500"
+          placeholder="What are you building or thinking about today, @{{ g.user['username'] }}?"
+        ></textarea>
+
+        <input
+          id="post-image-input"
+          type="file"
+          name="image"
+          accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+          hidden
+        >
+
+        <div id="image-preview-wrap" class="image-preview-wrap" hidden>
+          <div class="image-preview-header">
+            <span id="image-preview-name" class="image-preview-name">Selected image</span>
+            <button type="button" id="remove-image-btn" class="btn-remove-image">Remove image</button>
+          </div>
+          <img id="image-preview" class="image-preview-img" alt="Selected post image preview">
+        </div>
+
+        <div class="composer-footer">
+          <div class="composer-left-actions">
+            <button type="button" id="add-photo-btn" class="btn btn-photo btn-sm">
+              <svg class="photo-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              <span>Add Photo</span>
+            </button>
+            <span id="post-char-count" class="muted">0 / 500</span>
+          </div>
+          <button type="submit" id="submit-post-btn" class="btn btn-primary">Post Update</button>
+        </div>
+      </form>
+      <p id="post-error" class="form-error" hidden></p>
+      <p id="post-success" class="form-success" hidden></p>
+    </div>
+
+    <div class="feed-header">
+      <h2>Your Feed</h2>
+      <span class="muted">Posts from you &amp; people you follow</span>
+    </div>
+
+    <div id="feed-list" class="post-list">
+      {% if posts %}
+        {% for post in posts %}
+          {% include "_post_card.html" %}
+        {% endfor %}
+      {% else %}
+        <div id="empty-feed" class="card empty-state">
+          <h3>Your feed is quiet</h3>
+          <p class="muted">Write your first post above or follow people to see their updates here.</p>
+          <a href="{{ url_for('people') }}" class="btn btn-primary btn-sm">Find People</a>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+</div>
+{% endblock %}

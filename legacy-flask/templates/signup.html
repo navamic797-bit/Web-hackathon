@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Sign Up — Pulse{% endblock %}
+
+{% block content %}
+<div class="auth-layout">
+  <section class="card auth-card">
+    <div class="auth-header">
+      <h1>Create your Pulse account</h1>
+      <p class="muted">Join the community in seconds — no email verification needed.</p>
+    </div>
+
+    <form method="post" action="{{ url_for('signup') }}" class="stack-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="field">
+        <label for="signup-username">Username</label>
+        <input
+          id="signup-username"
+          type="text"
+          name="username"
+          class="input"
+          value="{{ username or '' }}"
+          placeholder="e.g. sam_dev"
+          minlength="2"
+          maxlength="24"
+          required
+          autofocus
+        >
+      </div>
+
+      <div class="field">
+        <label for="signup-password">Password</label>
+        <input
+          id="signup-password"
+          type="password"
+          name="password"
+          class="input"
+          placeholder="Choose a password"
+          required
+        >
+      </div>
+
+      <div class="field">
+        <label for="signup-bio">Short Bio <span class="muted">(optional)</span></label>
+        <input
+          id="signup-bio"
+          type="text"
+          name="bio"
+          class="input"
+          value="{{ bio or '' }}"
+          placeholder="Builder, student, coffee enthusiast..."
+          maxlength="220"
+        >
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+    </form>
+
+    <p class="auth-footer">
+      Already have an account? <a href="{{ url_for('login') }}">Log in</a>
+    </p>
+  </section>
+</div>
+{% endblock %}

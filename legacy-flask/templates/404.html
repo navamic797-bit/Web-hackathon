@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Page Not Found — Pulse{% endblock %}
+
+{% block content %}
+<section class="card error-card">
+  <span class="error-code">404</span>
+  <h1>Page not found</h1>
+  <p class="muted">The page you are looking for does not exist or may have moved.</p>
+  <a href="{{ url_for('index') }}" class="btn btn-primary">Back to Home</a>
+</section>
+{% endblock %}

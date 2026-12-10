@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Chat — Pulse{% endblock %}
+
+{% block content %}
+<div class="chat-layout">
+  <aside class="card chat-sidebar">
+    <div class="chat-sidebar-header">
+      <h1>Inbox</h1>
+      <span class="muted">Pick a person</span>
+    </div>
+
+    {% if contacts %}
+    <ul class="contact-list">
+      {% for contact in contacts %}
+      <li>
+        <a
+          href="{{ url_for('chat', user=contact.id) }}"
+          class="contact-item {% if active_user and active_user.id == contact.id %}active{% endif %}"
+          data-contact-id="{{ contact.id }}"
+        >
+          <span class="avatar avatar-sm">{{ contact.username[0]|upper }}</span>
+          <span class="contact-meta">
+            <span class="contact-name">@{{ contact.username }}</span>
+            <span class="contact-snippet js-contact-snippet">{{ contact.last_message or 'Start a conversation' }}</span>
+          </span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="muted pad-md">No other users available to chat with yet.</p>
+    {% endif %}
+  </aside>
+
+  <section
+    id="chat-panel"
+    class="card chat-panel"
+    {% if active_user %}
+      data-other-id="{{ active_user.id }}"
+      data-last-id="{{ messages[-1].id if messages else 0 }}"
+    {% endif %}
+  >
+    {% if active_user %}
+    <header class="chat-header">
+      <a href="{{ url_for('profile', username=active_user.username) }}" class="chat-peer">
+        <span class="avatar avatar-sm">{{ active_user.username[0]|upper }}</span>
+        <div>
+          <h2>@{{ active_user.username }}</h2>
+          <p class="muted">{{ active_user.bio or 'Pulse member' }}</p>
+        </div>
+      </a>
+      <span class="live-badge" title="Auto-refreshes every 3 seconds">Live &bull; 3s sync</span>
+    </header>
+
+    <div id="chat-messages" class="chat-messages">
+      {% if messages %}
+        {% for msg in messages %}
+        <div
+          class="chat-bubble-row {{ 'mine' if msg.sender_id == g.user['id'] else 'theirs' }}"
+          data-message-id="{{ msg.id }}"
+        >
+          <div class="chat-bubble">
+            <p class="chat-text">{{ msg.content }}</p>
+            <span class="chat-time">{{ msg.created_at|short_time }}</span>
+          </div>
+        </div>
+        {% endfor %}
+      {% else %}
+        <div id="chat-empty" class="chat-empty">
+          <p class="muted">No messages yet. Say hello to @{{ active_user.username }}!</p>
+        </div>
+      {% endif %}
+    </div>
+
+    <form id="chat-form" class="chat-input-bar">
+      <input
+        id="chat-input"
+        type="text"
+        name="content"
+        class="input"
+        placeholder="Message @{{ active_user.username }}..."
+        maxlength="1000"
+        autocomplete="off"
+        required
+      >
+      <button type="submit" class="btn btn-primary">Send</button>
+    </form>
+    {% else %}
+    <div class="empty-state">
+      <h3>No conversation selected</h3>
+      <p class="muted">Create another user to test direct messaging.</p>
+    </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}
